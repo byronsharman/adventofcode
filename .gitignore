@@ -2,6 +2,7 @@
 !.gitignore
 !/**/
 !*.cpp
+!*.cs
 !*.md
 !*.py
 !flake.lock

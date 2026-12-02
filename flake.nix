@@ -14,6 +14,8 @@
             csharp-ls
             dotnet-sdk_11
           ];
+          # csharp-ls targets .NET 10, but its wrapper uses the dotnet on PATH (11)
+          DOTNET_ROLL_FORWARD = "Major";
           shellHook = ''
             git config core.hooksPath .githooks
           '';
