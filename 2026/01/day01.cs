@@ -1,5 +1,3 @@
-using System.Text.Json;
-
 IEnumerable<string> readAllLines()
 {
     var lines = new List<string>();
@@ -12,13 +10,13 @@ IEnumerable<string> readAllLines()
     return lines;
 }
 
-Console.WriteLine("started");
 var d = new Dictionary<string, int>();
-var shit = readAllLines()
+var outcome = readAllLines()
     .Select(int.Parse)
     .GroupBy(x => x)
-    .OrderByDescending(g => g.Count())
+    // .OrderByDescending(g => g.Count()) // Part 1
+    .OrderBy(g => g.Count()) // Part 2
     .Take(3)
     .Select(g => g.Key)
     .Aggregate((acc, n) => acc * n);
-Console.WriteLine(JsonSerializer.Serialize(shit));
+Console.WriteLine(outcome);
