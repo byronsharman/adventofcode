@@ -1,6 +1,9 @@
 ﻿var instructions = Console.ReadLine();
 if (instructions == null) throw new InvalidDataException();
 
+// part 2
+instructions = new string(instructions.OrderBy(c => "rvbgyo".IndexOf(c)).ToArray());
+
 var poses = new Dictionary<char, int>{
     {'r', 0},
     {'o', 1},
@@ -11,10 +14,12 @@ var poses = new Dictionary<char, int>{
 };
 var pos = 0;
 var distance = 0;
-foreach (char c in instructions) {
+foreach (char c in instructions)
+{
     distance += poses[c] - pos;
-    if (poses[c] <= pos) {
-	distance += 6;
+    if (poses[c] <= pos)
+    {
+        distance += 6;
     }
     pos = distance % poses.Count();
 }
