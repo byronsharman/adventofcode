@@ -12,7 +12,7 @@
         devShell = pkgs.mkShell {
           packages = with pkgs; [
             csharp-ls
-            dotnet-sdk
+            dotnet-sdk_11
           ];
           shellHook = ''
             git config core.hooksPath .githooks
