@@ -4,3 +4,5 @@
 !*.cpp
 !*.md
 !*.py
+!flake.lock
+!flake.nix
